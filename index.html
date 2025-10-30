@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Shrouk </title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style_modified.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-bullhorn text-primary me-2"></i>
+                <strong> Dashbord</strong>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-bell"></i></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="settings-user-roles.html"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-white sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                <i class="fas fa-home me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="clients.html">
+                                <i class="fas fa-users me-2"></i> Clients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="campaigns.html">
+                                <i class="fas fa-bullhorn me-2"></i> Campaigns
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="analytics-reports.html">
+                                <i class="fas fa-chart-line me-2"></i> Analytics & Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings-user-roles.html">
+                                <i class="fas fa-cog me-2"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-home me-2"></i>Dashboard Overview</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-calendar me-1"></i> Today
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-calendar-week me-1"></i> This Week
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-calendar-alt me-1"></i> This Month
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary">
+                            <i class="fas fa-download me-1"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="text-muted mb-1 small">Total Clients</p>
+                                        <h3 class="mb-0 fw-bold">247</h3>
+                                        <small class="text-success">
+                                            <i class="fas fa-arrow-up"></i> 12% from last month
+                                        </small>
+                                    </div>
+                                    <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+                                        <i class="fas fa-users fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="text-muted mb-1 small">Active Campaigns</p>
+                                        <h3 class="mb-0 fw-bold">89</h3>
+                                        <small class="text-success">
+                                            <i class="fas fa-arrow-up"></i> 8% from last month
+                                        </small>
+                                    </div>
+                                    <div class="icon-box bg-success bg-opacity-10 text-success rounded-3 p-3">
+                                        <i class="fas fa-bullhorn fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="text-muted mb-1 small">Total Revenue</p>
+                                        <h3 class="mb-0 fw-bold">$524,892</h3>
+                                        <small class="text-success">
+                                            <i class="fas fa-arrow-up"></i> 23% from last month
+                                        </small>
+                                    </div>
+                                    <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-3 p-3">
+                                        <i class="fas fa-dollar-sign fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <p class="text-muted mb-1 small">Average ROI</p>
+                                        <h3 class="mb-0 fw-bold">287%</h3>
+                                        <small class="text-danger">
+                                            <i class="fas fa-arrow-down"></i> 3% from last month
+                                        </small>
+                                    </div>
+                                    <div class="icon-box bg-info bg-opacity-10 text-info rounded-3 p-3">
+                                        <i class="fas fa-chart-line fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 fw-semibold">Revenue Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="revenueChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 fw-semibold">Campaign Status</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="campaignStatusChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Top Campaigns -->
+                <div class="row mb-4">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 fw-semibold">Recent Activity</h5>
+                                <a href="#" class="btn btn-sm btn-link">View All</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-start">
+                                            <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                                <i class="fas fa-plus"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="mb-1">New Campaign Created</h6>
+                                                    <small class="text-muted">2 hours ago</small>
+                                                </div>
+                                                <p class="mb-0 text-muted small">Summer Sale 2024 campaign launched for TechCorp Inc.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-start">
+                                            <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                                <i class="fas fa-user-plus"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="mb-1">New Client Added</h6>
+                                                    <small class="text-muted">5 hours ago</small>
+                                                </div>
+                                                <p class="mb-0 text-muted small">Fashion Boutique LLC joined as a new client.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-start">
+                                            <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle p-2 me-3">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="mb-1">Campaign Milestone Reached</h6>
+                                                    <small class="text-muted">1 day ago</small>
+                                                </div>
+                                                <p class="mb-0 text-muted small">Q4 Campaign reached 100K impressions.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-start">
+                                            <div class="icon-box bg-info bg-opacity-10 text-info rounded-circle p-2 me-3">
+                                                <i class="fas fa-file-invoice-dollar"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="mb-1">Payment Received</h6>
+                                                    <small class="text-muted">2 days ago</small>
+                                                </div>
+                                                <p class="mb-0 text-muted small">$15,000 payment received from Global Retail Co.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-start">
+                                            <div class="icon-box bg-danger bg-opacity-10 text-danger rounded-circle p-2 me-3">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <h6 class="mb-1">Campaign Alert</h6>
+                                                    <small class="text-muted">3 days ago</small>
+                                                </div>
+                                                <p class="mb-0 text-muted small">Low engagement alert for Winter Collection campaign.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 fw-semibold">Top Performing Campaigns</h5>
+                                <a href="campaigns.html" class="btn btn-sm btn-link">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Campaign</th>
+                                                <th>Client</th>
+                                                <th>ROI</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <strong>Summer Sale 2024</strong>
+                                                </td>
+                                                <td>TechCorp Inc.</td>
+                                                <td><span class="badge bg-success">425%</span></td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Q4 Product Launch</strong>
+                                                </td>
+                                                <td>Fashion Boutique</td>
+                                                <td><span class="badge bg-success">387%</span></td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Brand Awareness</strong>
+                                                </td>
+                                                <td>Global Retail Co.</td>
+                                                <td><span class="badge bg-success">345%</span></td>
+                                                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Holiday Special</strong>
+                                                </td>
+                                                <td>Food & Beverage Ltd.</td>
+                                                <td><span class="badge bg-info">298%</span></td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>New Year Campaign</strong>
+                                                </td>
+                                                <td>E-commerce Store</td>
+                                                <td><span class="badge bg-info">276%</span></td>
+                                                <td><span class="badge bg-primary">Scheduled</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-white border-0 py-3">
+                                <h5 class="mb-0 fw-semibold">Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <a href="clients.html" class="btn btn-outline-primary w-100 py-3">
+                                            <i class="fas fa-user-plus fa-2x d-block mb-2"></i>
+                                            <span>Add New Client</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="campaigns.html" class="btn btn-outline-success w-100 py-3">
+                                            <i class="fas fa-bullhorn fa-2x d-block mb-2"></i>
+                                            <span>Create Campaign</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="analytics-reports.html" class="btn btn-outline-info w-100 py-3">
+                                            <i class="fas fa-chart-bar fa-2x d-block mb-2"></i>
+                                            <span>View Analytics</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="#" class="btn btn-outline-warning w-100 py-3">
+                                            <i class="fas fa-file-export fa-2x d-block mb-2"></i>
+                                            <span>Generate Report</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
